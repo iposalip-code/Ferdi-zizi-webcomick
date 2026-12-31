@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17142b">
+<title>Ferdi × Zizi — Misi Tahun Baru yang Berantakan</title>
+<style>
+:root{--bg:#100f20;--panel:#211d38;--pink:#ff9fce;--lav:#b8a6ff;--ink:#f9f3ff;--muted:#c7bfdc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#38224e 0,#151326 42%,#0c0b18 100%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.65}
+header{padding:26px 18px 18px;text-align:center;background:linear-gradient(135deg,#311c49dd,#17152be8);border-bottom:1px solid #ffffff22}
+.kicker{color:#ffd2e7;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:800}
+h1{font-family:Georgia,serif;line-height:1.1;margin:8px 0;font-size:clamp(2rem,7vw,3.5rem)}h1 span{color:var(--pink)}.subtitle{color:#d7cde8;margin:8px auto;max-width:650px}
+.shell{max-width:920px;margin:22px auto;padding:0 14px 40px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+button{border:1px solid #ffffff2b;background:#302747;color:white;border-radius:12px;padding:10px 15px;font-weight:750;cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}button.primary{background:linear-gradient(135deg,#e96eae,#8d6be8);border:0}
+.progress-wrap{height:6px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:10px 0 18px}.progress{height:100%;width:3.33%;background:linear-gradient(90deg,#ff9fce,#a995ff);transition:width .25s}
+.page{display:none;min-height:470px;padding:clamp(20px,5vw,42px);border:1px solid #ffffff24;border-radius:22px;background:linear-gradient(145deg,#28213fef,#17172df5);box-shadow:0 18px 60px #0007;position:relative;overflow:hidden}
+.page.active{display:block;animation:appear .25s ease}@keyframes appear{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}
+.page:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-110px;top:-110px;background:#e88bc51a;pointer-events:none}
+.page-no{font-size:.75rem;color:#d8b8ff;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+h2{font-family:Georgia,serif;font-size:clamp(1.65rem,5vw,2.35rem);line-height:1.18;margin:10px 0 18px;color:#ffe0f0}
+p{font-size:1.04rem;color:#eee9f7;margin:0 0 14px}
+.dialogue{margin:16px 0;padding:13px 16px;border-left:4px solid var(--pink);background:#ffffff0b;border-radius:0 13px 13px 0}
+.dialogue b{color:#ffc1df}.narration{color:#cfc6e0;font-style:italic}
+.emoji-scene{font-size:clamp(2.5rem,8vw,4.5rem);text-align:center;padding:15px 0 8px;filter:drop-shadow(0 8px 18px #0006)}
+.story-art{display:block;width:100%;max-height:440px;object-fit:contain;background:#100f20;border:1px solid #ffffff2b;border-radius:16px;margin:8px 0 20px;box-shadow:0 12px 30px #0005}.cover-art{max-height:500px}.art-caption{font-size:.78rem;color:#bdb1d2;text-align:center;margin:-10px 0 18px}
+.endnote{margin-top:24px;padding:14px;border:1px dashed #ffffff35;border-radius:14px;color:#d8cde9;text-align:center}
+footer{text-align:center;color:#a99fbd;font-size:.82rem;padding:18px}
+@media(max-width:560px){.page{min-height:520px;padding:20px 17px}.toolbar button{flex:1}.toolbar{gap:7px}}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Webcomic • 30 halaman</div>
+<h1>Ferdi <span>×</span> Zizi</h1>
+<div class="subtitle">Misi Tahun Baru yang Berantakan — sebuah kisah persahabatan, kekacauan, dan keberanian mengungkapkan perasaan.</div>
+<img class="story-art cover-art" src="assets/cover-romantis.png" alt="Ilustrasi Ferdi dan Zizi di rooftop dengan buket bunga matahari dan kembang api">
+</header>
+<main class="shell">
+<div class="toolbar">
+<button id="prev" onclick="move(-1)">← Sebelumnya</button>
+<strong id="counter">Halaman 1 / 30</strong>
+<button class="primary" id="next" onclick="move(1)">Berikutnya →</button>
+</div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<section id="pages"></section>
+<div class="toolbar" style="margin-top:16px">
+<button onclick="move(-1)">← Kembali</button>
+<button class="primary" onclick="move(1)">Lanjut baca →</button>
+</div>
+<div class="endnote">Tips: gunakan tombol panah kiri/kanan pada keyboard untuk berpindah halaman.</div>
+</main>
+<footer>Dibuat sebagai webcomic cerita Ferdi × Zizi • Selamat membaca ♡</footer>
+<script>
+const pages = [
+["Prolog — Malam yang Berkilau","Jakarta bersinar di malam terakhir tahun 2026. Dari sebuah kafe rooftop, gedung-gedung terlihat seperti lautan cahaya. Enam sahabat berkumpul untuk merayakan pergantian tahun.","Malam itu, tak seorang pun tahu bahwa pesta sederhana mereka akan berubah menjadi cerita yang terus dikenang.","🌃✨"],
+["Rencana Rahasia","Ferdi berdiri dekat pagar rooftop. Di tangannya ada buket bunga matahari yang dibungkus kertas cokelat. Ia sudah memeriksa pita buket itu berkali-kali.","Ferdi: “Oke, semuanya dengarkan. Malam ini gue mau ngasih sesuatu ke Zizi.”","🌻"],
+["Tim Pendukung","Raffi langsung mengangkat tangan dengan semangat. Alip mengacungkan ponsel, sementara Elira menyilangkan tangan dan Jihan memeriksa pintu lift.","Raffi: “Serahkan urusan kejutan kepada ahlinya!”<br>Elira: “Justru itu yang bikin aku khawatir.”","😎"],
+["Aturan Ferdi","Ferdi menarik napas panjang dan menunjuk satu per satu temannya.","Ferdi: “Alip, musiknya pelan. Raffi, jangan sentuh confetti cannon sebelum waktunya. Jihan, kabari kalau Zizi datang.”<br>Alip: “Siap, komandan.”","📋"],
+["Masalah Pertama","Alip memasang speaker di balik pot tanaman. Ia menekan tombol sambil tersenyum bangga. Lampu speaker menyala, lalu terdengar suara pengumuman yang terlalu keras.","Speaker: “SELAMAT PAGI, WARGA INDONESIA!”<br>Ferdi: “ALIP! INI MALAM!”","🔊"],
+["Seseorang di Lift","Jihan melihat angka lift berhenti di lantai rooftop. Ia langsung memberi kode kepada yang lain. Ferdi buru-buru menyembunyikan buket di belakang punggung.","Jihan: “Dia datang! Posisi, semuanya!”<br>Raffi: “Tenang. Profesional.”","🛗"],
+["Zizi Tiba","Pintu lift terbuka. Zizi melangkah keluar dengan sweater pastel dan rambut sebahu yang bergerak tertiup angin malam.","Zizi: “Hai, semuanya! Maaf, nunggu lama?”<br>Ferdi: “N-nggak kok. Baru juga… dari tadi.”","🌸"],
+["Salam yang Canggung","Zizi menghampiri Ferdi. Ia memperhatikan Ferdi yang berdiri kaku seperti patung.","Zizi: “Kamu kenapa? Kok tegang banget?”<br>Ferdi: “Aku? Tegang? Nggak. Ini cuma… angin.”","😳"],
+["Suara Hati?","Speaker di balik pot tiba-tiba bergetar. Alip berjongkok dan mencoba mengecilkan volumenya tanpa menarik perhatian.","Zizi: “Itu suara apa?”<br>Ferdi: “Suara hati gue.”<br>Ferdi: “Maksudnya speaker! SPEAKER!”","🎵"],
+["Operasi Penyelamatan","Elira merunduk di samping Alip dan mengambil kabel speaker. Alip mencoba tersenyum seolah semuanya terkendali.","Elira: “Kamu bisa diam selama tiga puluh detik?”<br>Alip: “Bisa.”<br>Speaker: “TES… SATU, DUA!”","🙃"],
+["Raffi Sang Ahli","Raffi merasa suasana perlu diselamatkan. Ia mengangkat confetti cannon dan berdiri dengan pose pahlawan.","Raffi: “Tenang, Bro! Biar gue bikin suasana romantis!”<br>Elira: “Raffi, jangan—”","🎉"],
+["Salah Arah","Raffi tersandung ujung dekorasi. Confetti cannon berputar ke arah Jihan sebelum ia sempat mengoreksinya.","Jihan: “Raffi… jangan bilang…”<br>Raffi: “Eh, kok arahnya ke sana?”","💥"],
+["Bencana Confetti","PSSSHHH! Confetti warna-warni menyembur tepat ke arah Jihan. Beberapa helai menempel di rambut dan bahunya. Semua terdiam sesaat.","Jihan: “……”<br>Raffi: “Kejutan?”","🎊"],
+["Kejar-kejaran","Jihan mengambil sapu di dekat meja. Raffi langsung berlari mengitari kursi-kursi rooftop.","Jihan: “RAFFI! SINI KAMU!”<br>Raffi: “ITU CUMA KERTAS WARNA-WARNI!”","🏃‍♀️💨"],
+["Elira Menyerah","Elira memijat pelipisnya. Alip tertawa sampai hampir menjatuhkan ponsel. Ferdi hanya bisa menatap buketnya yang kini terkena confetti.","Elira: “Aku cuma ingin satu malam yang normal.”<br>Alip: “Tapi ini jauh lebih berkesan!”","🤦"],
+["Kesempatan Kecil","Di tengah keributan, Zizi berdiri di samping Ferdi. Ia melihat buket yang disembunyikan Ferdi sejak tadi.","Zizi: “Ferdi, itu bunga buat siapa?”<br>Ferdi: “Ah… ketahuan.”","🌻"],
+["Keberanian","Ferdi mengeluarkan buket itu. Bunganya sedikit miring dan kertas pembungkusnya penuh potongan confetti.","Ferdi: “Sebenarnya ini buat kamu. Aku udah nyiapin dari tadi.”<br>Zizi: “Buat aku?”","💐"],
+["Buket yang Berantakan","Ferdi menyerahkan buket dengan kedua tangan. Ia menunduk sedikit, malu dengan keadaannya.","Ferdi: “Maaf ya, bunganya jadi agak berantakan.”<br>Zizi: “Menurutku tetap cantik.”","🥹"],
+["Jawaban Zizi","Zizi menerima bunga itu dan menghirup aromanya. Senyumnya membuat Ferdi sedikit lebih tenang.","Zizi: “Aku suka sesuatu yang dibuat dengan tulus. Nggak harus sempurna.”<br>Ferdi: “Syukurlah…”","💗"],
+["Confetti di Rambut","Zizi melihat sepotong confetti tersangkut di rambut Ferdi. Ia mengambilnya dengan hati-hati.","Zizi: “Diam sebentar. Ada dekorasi nyangkut.”<br>Ferdi: “Oh… makasih.”","✨"],
+["Wajah Merah","Zizi tertawa kecil melihat Ferdi yang kembali salah tingkah. Ferdi mengalihkan pandangan ke lampu-lampu gantung.","Zizi: “Sekarang kamu juga jadi dekorasi Tahun Baru.”<br>Ferdi: “Jangan godain aku dong.”","😊"],
+["Hitung Mundur","Jihan akhirnya berhenti mengejar Raffi. Mereka semua berkumpul dekat pagar rooftop ketika hitung mundur di layar kafe dimulai.","Alip: “Sepuluh! Sembilan! Delapan!”<br>Raffi: “Tujuh! Enam! Jihan, jangan pukul gue dulu!”","⏳"],
+["Tiga Detik Terakhir","Suara teman-teman menyatu dengan pengunjung kafe lain. Ferdi dan Zizi berdiri berdampingan, memandang langit.","Semua: “TIGA! DUA! SATU!”","🎆"],
+["Tahun Baru!","Kembang api mekar di atas gedung-gedung Jakarta. Cahaya warna-warni memantul di wajah mereka.","Semua: “SELAMAT TAHUN BARU!”<br>Alip: “Tahun ini kita harus sukses!”","🎇"],
+["Harapan Raffi","Raffi mengangkat kedua tangan. Jihan berdiri di sebelahnya sambil masih memegang sapu.","Raffi: “Tahun ini gue bakal jadi orang paling dewasa!”<br>Jihan: “Mulai dari ganti confetti yang kamu habiskan.”","😂"],
+["Harapan Elira","Elira tersenyum melihat teman-temannya. Ia mengangkat gelas minuman dan mengajak semuanya bersulang.","Elira: “Semoga tahun ini kita lebih kompak.”<br>Alip: “Dan semoga speaker gue nggak rusak.”","🥂"],
+["Janji Sederhana","Ferdi menoleh kepada Zizi. Suara pesta terasa sedikit menjauh di tengah gemerlap kembang api.","Ferdi: “Makasih udah datang malam ini.”<br>Zizi: “Makasih juga udah ngajak aku.”","🌠"],
+["Bagian dari Cerita","Ferdi mengumpulkan keberanian untuk mengatakan apa yang sejak tadi ada di pikirannya.","Ferdi: “Kalau bisa… aku mau jadi bagian dari cerita kamu tahun ini.”<br>Zizi: “Kamu sudah jadi bagian dari cerita itu, Ferdi.”","💞"],
+["Teriakan dari Belakang","Dari belakang, Raffi melihat mereka berbicara. Ia langsung memasang senyum jahil dan berteriak.","Raffi: “CIEEEEE! FERDI DAN ZIZI!”<br>Ferdi: “RAFFI! BISA DIAM NGGAK?!”","📣"],
+["Epilog — Awal yang Baru","Mereka tertawa bersama di bawah langit yang masih berkilau. Buket bunga matahari berada di tangan Zizi, sementara Ferdi akhirnya terlihat lega.","Narasi: Tahun baru bukan hanya tentang hitung mundur dan kembang api. Kadang, awal yang paling indah datang dari keberanian kecil, teman-teman yang selalu ada, dan seseorang yang membuat hari biasa terasa istimewa.","🌻🎆"]
+];
+const holder=document.getElementById('pages');
+const artFiles=['assets/bab-1.png','assets/bab-2.png','assets/bab-3.png','assets/bab-4.png','assets/bab-5.png'];
+pages.forEach((p,i)=>{
+ const s=document.createElement('article');s.className='page'+(i===0?' active':'');s.id='page'+(i+1);
+ const art=artFiles[Math.min(4,Math.floor(i/6))];
+ s.innerHTML=`<div class="page-no">Halaman ${i+1} dari 30</div><div class="emoji-scene">${p[3]}</div><img class="story-art" src="${art}" alt="Ilustrasi anime bab ${Math.floor(i/6)+1} Ferdi, Zizi dan teman-temannya"><div class="art-caption">Ilustrasi cerita • Bab ${Math.floor(i/6)+1}</div><h2>${p[0]}</h2><p>${p[1]}</p><p class="narration">${p[2]}</p><div class="dialogue"><b>Dialog cerita</b><br>${p[2].includes(':')?p[2]:'Bersambung ke halaman berikutnya…'}</div>`;
+ holder.appendChild(s);
+});
+let current=0;
+function show(){document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===current));document.getElementById('counter').textContent=`Halaman ${current+1} / 30`;document.getElementById('progress').style.width=((current+1)/30*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===29;window.scrollTo({top:0,behavior:'smooth'});}
+function move(n){current=Math.max(0,Math.min(29,current+n));show();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+show();
+</script>
+</body></html>
